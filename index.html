@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVERWILD Fest 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER TRANSPARENTE ===== -->
+  <header class="header" id="header">
+    <a href="#inicio" class="logo">EVERWILD</a>
+
+    <nav class="nav" id="nav">
+      <a href="#inicio" class="nav__link">Inicio</a>
+      <a href="#lineup" class="nav__link">Line-up</a>
+      <a href="#fotos" class="nav__link">Fotos</a>
+      <a href="#info" class="nav__link">Info</a>
+      <a href="#boletos" class="nav__link nav__link--cta">Boletos</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <!-- FOTO DE PORTADA: cambia el src por tu foto -->
+    <img class="hero__bg" src="portada.webp" alt="" onerror="this.remove()">
+    <div class="hero__grain"></div>
+    <div class="hero__content">
+      <p class="hero__date reveal">19 · 20 · 21 MARZO 2027 — CDMX</p>
+      <h1 class="hero__title reveal">EVERWILD</h1>
+      <p class="hero__subtitle reveal">Tres noches. Guitarras, luces y silencio entre canciones.</p>
+      <div class="hero__actions reveal">
+        <a href="#boletos" class="btn btn--primary">Comprar boletos</a>
+        <a href="#lineup" class="btn btn--ghost">Ver line-up</a>
+      </div>
+    </div>
+    <a href="#lineup" class="hero__scroll" aria-label="Bajar">↓</a>
+  </section>
+
+  <!-- ===== LINE-UP ===== -->
+  <section class="section" id="lineup">
+    <div class="section__head reveal">
+      <span class="section__num">01</span>
+      <h2 class="section__title">Line-up</h2>
+      <p class="section__text">Toca un artista para ver su información.</p>
+    </div>
+
+    <div class="artists">
+      <!-- Cada tarjeta usa data-artist para buscar su info en script.js -->
+      <article class="artist reveal" data-artist="paramore">
+        <div class="artist__img" style="--c1:#ff4d2e; --c2:#1a0a05;">
+          <!-- FOTO DE PARAMORE -->
+          <img src="paramore.jpg" alt="Paramore" onerror="this.remove()">
+        </div>
+        <div class="artist__info">
+          <span class="artist__day">Viernes</span>
+          <h3 class="artist__name">Paramore</h3>
+        </div>
+      </article>
+
+      <article class="artist reveal" data-artist="billie">
+        <div class="artist__img" style="--c1:#9cff3b; --c2:#0a1205;">
+          <!-- FOTO DE BILLIE EILISH -->
+          <img src="billie.jpg" alt="Billie Eilish" onerror="this.remove()">
+        </div>
+        <div class="artist__info">
+          <span class="artist__day">Sábado</span>
+          <h3 class="artist__name">Billie Eilish</h3>
+        </div>
+      </article>
+
+      <article class="artist reveal" data-artist="joji">
+        <div class="artist__img" style="--c1:#6a8cff; --c2:#05081a;">
+          <!-- FOTO DE JOJI -->
+          <img src="joji.jpg" alt="Joji" onerror="this.remove()">
+        </div>
+        <div class="artist__info">
+          <span class="artist__day">Domingo</span>
+          <h3 class="artist__name">Joji</h3>
+        </div>
+      </article>
+
+      <article class="artist reveal" data-artist="turnstile">
+        <div class="artist__img" style="--c1:#ffd23b; --c2:#151005;">
+          <!-- FOTO DE TURNSTILE -->
+          <img src="laufey.jpg" alt="Turnstile" onerror="this.remove()">
+        </div>
+        <div class="artist__info">
+          <span class="artist__day">Viernes</span>
+          <h3 class="artist__name">Laufey</h3>
+        </div>
+      </article>
+
+      <article class="artist reveal" data-artist="wolfalice">
+        <div class="artist__img" style="--c1:#ff3b8d; --c2:#14050c;">
+          <!-- FOTO DE WOLF ALICE -->
+          <img src="gorillaz.jpg" alt="Wolf Alice" onerror="this.remove()">
+        </div>
+        <div class="artist__info">
+          <span class="artist__day">Sábado</span>
+          <h3 class="artist__name">gorillaz</h3>
+        </div>
+      </article>
+
+      <article class="artist reveal" data-artist="beabadoobee">
+        <div class="artist__img" style="--c1:#c8a2ff; --c2:#0d0814;">
+          <!-- FOTO DE BEABADOOBEE -->
+          <img src="tameimpala.jpg" alt="beabadoobee" onerror="this.remove()">
+        </div>
+        <div class="artist__info">
+          <span class="artist__day">Domingo</span>
+          <h3 class="artist__name">Tame impala</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== FOTOS (arrastrables, como paramore.net) ===== -->
+  <section class="section section--dark" id="fotos">
+    <div class="section__head reveal">
+      <span class="section__num">02</span>
+      <h2 class="section__title">Fotos</h2>
+      <p class="section__text">...CLICK TO DRAG IMAGES...</p>
+    </div>
+
+    <!-- Cada foto usa galeria-1.jpg, galeria-2.jpg, etc.
+         --x y --y = posición en % -->
+    <div class="board" id="board">
+      <figure class="photo" style="--x:2%; --y:0%; --c1:#ff4d2e; --c2:#1a0a05;">
+        <div class="photo__img">
+          <!-- FOTO 1 DE LA GALERÍA -->
+          <img src="galeria-1.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Paramore · 2026</figcaption>
+      </figure>
+      <figure class="photo" style="--x:27%; --y:6%;  --c1:#9cff3b; --c2:#0a1205;">
+        <div class="photo__img">
+          <!-- FOTO 2 DE LA GALERÍA -->
+          <img src="galeria-2.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Billie Eilish · Backstage</figcaption>
+      </figure>
+      <figure class="photo" style="--x:52%; --y:1%; --c1:#6a8cff; --c2:#05081a;">
+        <div class="photo__img">
+          <!-- FOTO 3 DE LA GALERÍA -->
+          <img src="galeria-3.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Joji · Soundcheck</figcaption>
+      </figure>
+      <figure class="photo" style="--x:77%; --y:8%;  --c1:#ffd23b; --c2:#151005;">
+        <div class="photo__img">
+          <!-- FOTO 4 DE LA GALERÍA -->
+          <img src="galeria-4.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Laufey · Crowd</figcaption>
+      </figure>
+      <figure class="photo" style="--x:12%; --y:56%;  --c1:#ff3b8d; --c2:#14050c;">
+        <div class="photo__img">
+          <!-- FOTO 5 DE LA GALERÍA -->
+          <img src="galeria-5.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Gorillaz · Live</figcaption>
+      </figure>
+      <figure class="photo" style="--x:40%; --y:60%; --c1:#c8a2ff; --c2:#0d0814;">
+        <div class="photo__img">
+          <!-- FOTO 6 DE LA GALERÍA -->
+          <img src="galeria-6.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Tame impala · Tour</figcaption>
+      </figure>
+      <figure class="photo" style="--x:66%; --y:55%;  --c1:#ff7a2e; --c2:#120805;">
+        <div class="photo__img">
+          <!-- FOTO 7 DE LA GALERÍA -->
+          <img src="galeria-7.jpg" alt="" draggable="false" onerror="this.remove()">
+        </div><figcaption>Escenario principal</figcaption>
+      </figure>
+    </div>
+
+    <!-- ===== VIDEO =====
+         Pon tu video en festival.mp4 (y si quieres portada: portada-video.jpg).
+         Si prefieres YouTube: borra el <video> y quita el comentario del <iframe>,
+         cambiando ID_DEL_VIDEO por el código del link (lo que va después de v=) -->
+    <div class="fest-video reveal">
+      <div class="fest-video__frame" id="videoFrame">
+        <video id="festVideo" controls playsinline preload="metadata" poster="portada-video.jpg">
+          <source src="festival.mp4" type="video/mp4">
+        </video>
+        <!--
+        <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" title="EVERWILD Fest"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        -->
+        <p class="fest-video__empty">Pon tu video en <code>festival.mp4</code></p>
+      </div>
+      <p class="fest-video__caption">Paramore en vivo · Bonnaroo 2023</p>
+    </div>
+  </section>
+
+  <!-- ===== INFO ===== -->
+  <section class="section" id="info">
+    <div class="section__head reveal">
+      <span class="section__num">03</span>
+      <h2 class="section__title">Info</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <h3>Lugar</h3>
+        <p>Autódromo Hermanos Rodríguez, CDMX.</p>
+      </div>
+      <div class="info-card reveal">
+        <h3>Horario</h3>
+        <p>Puertas 15:00 h · Último show 23:30 h.</p>
+      </div>
+      <div class="info-card reveal">
+        <h3>Acceso</h3>
+        <p>Pulsera con chip. Sin reingreso. Mayores de 12 años.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOLETOS ===== -->
+  <section class="section section--dark" id="boletos">
+    <div class="section__head reveal">
+      <span class="section__num">04</span>
+      <h2 class="section__title">Boletos</h2>
+      <p class="section__text">Compra 4 o más y obtén 10% de descuento.</p>
+    </div>
+
+    <div class="tickets reveal">
+      <form class="tickets__form" id="ticketForm">
+        <fieldset class="tickets__types">
+          <legend>Tipo de boleto</legend>
+
+          <label class="ticket-option">
+            <input type="radio" name="type" value="1800" data-name="General" checked>
+            <span class="ticket-option__box">
+              <strong>General</strong>
+              <small>3 días · zona general</small>
+              <em>$1,800</em>
+            </span>
+          </label>
+
+          <label class="ticket-option">
+            <input type="radio" name="type" value="4500" data-name="VIP">
+            <span class="ticket-option__box">
+              <strong>VIP</strong>
+              <small>Zona frontal · baños exclusivos</small>
+              <em>$4,500</em>
+            </span>
+          </label>
+
+          <label class="ticket-option">
+            <input type="radio" name="type" value="8900" data-name="Platinum">
+            <span class="ticket-option__box">
+              <strong>Platinum</strong>
+              <small>Lounge · bebidas · estacionamiento</small>
+              <em>$8,900</em>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="qty">
+          <span class="qty__label">Cantidad</span>
+          <div class="qty__control">
+            <button type="button" class="qty__btn" id="minus" aria-label="Menos">−</button>
+            <input type="number" id="qty" value="1" min="1" max="10" aria-label="Cantidad de boletos">
+            <button type="button" class="qty__btn" id="plus" aria-label="Más">+</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="summary">
+        <h3>Resumen</h3>
+        <div class="summary__row"><span id="sumLabel">General × 1</span><span id="subtotal">$1,800</span></div>
+        <div class="summary__row summary__row--discount" id="discountRow"><span>Descuento 10%</span><span id="discount">−$0</span></div>
+        <div class="summary__row"><span>Cargo por servicio (8%)</span><span id="fee">$144</span></div>
+        <div class="summary__total"><span>Total</span><span id="total">$1,944</span></div>
+        <button class="btn btn--primary btn--full" id="buyBtn">Comprar en Ticketmaster ↗</button>
+        <p class="summary__note" id="buyMsg"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <span class="logo">EVERWILD</span>
+    <p>© 2027 EVERWILD Fest · Proyecto ficticio con fines académicos.</p>
+  </footer>
+
+  <!-- ===== MODAL DE ARTISTA ===== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal__close" data-close aria-label="Cerrar">✕</button>
+      <div class="modal__img" id="modalImg"></div>
+      <div class="modal__body">
+        <span class="modal__meta" id="modalMeta"></span>
+        <h3 class="modal__name" id="modalName"></h3>
+        <p class="modal__bio" id="modalBio"></p>
+        <!-- AUDIO DEL ARTISTA: el archivo de cada uno se define en script.js (campo audio) -->
+        <div class="modal__audio" id="modalAudio">
+          <button class="modal__audio-btn" id="audioBtn" type="button" aria-label="Reproducir">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="ico-play"><path d="M8 5v14l11-7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="ico-pause"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <div class="modal__audio-body">
+            <span class="modal__audio-label" id="audioLabel">Escuchar</span>
+            <div class="modal__audio-bar" id="audioBar"><span id="audioFill"></span></div>
+          </div>
+          <span class="modal__audio-time" id="audioTime">00:00</span>
+        </div>
+        <ul class="modal__songs" id="modalSongs"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
